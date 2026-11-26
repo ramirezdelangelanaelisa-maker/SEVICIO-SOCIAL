@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control de Servicio Social - Esc. Prim. "Prof. Francisco César Morales"</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #F2E5C6;       /* Champagne Beige */
+            --card-bg: #FFFFFF;
+            --primary: #3B010B;        /* Deep Wine */
+            --maroon: #560B18;         /* Dark Maroon */
+            --secondary: #75162D;      /* Burgundy */
+            --sand: #F2D9A0;           /* Sand Gold */
+            --cream-soft: #FAF2DF;
+            --text: #3B010B;
+            --border-color: #E3CFA6;
+            --btn-entrada: #2E7D32;
+            --btn-entrada-hover: #1B5E20;
+            --btn-salida: #C62828;
+            --btn-salida-hover: #8E0000;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 6px 20px rgba(59, 1, 11, 0.08);
+            border-top: 8px solid var(--primary);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            color: var(--primary);
+            margin: 0;
+            font-size: 2.25rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            display: inline-block;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--sand);
+        }
+
+        p.subtitle {
+            color: var(--secondary);
+            margin-top: 10px;
+            font-size: 0.98rem;
+            font-weight: 600;
+        }
+
+        .reloj-vivo {
+            background-color: var(--sand);
+            color: var(--primary);
+            display: inline-block;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.95rem;
+            margin-top: 10px;
+        }
+
+        .panel-registro {
+            display: grid;
+            grid-template-columns: 2fr auto auto;
+            gap: 15px;
+            background: var(--cream-soft);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            align-items: end;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+            color: var(--primary);
+        }
+
+        select, input {
+            padding: 11px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            background-color: #FFFFFF;
+            color: var(--text);
+            outline: none;
+        }
+
+        select:focus, input:focus {
+            border-color: var(--secondary);
+        }
+
+        .btn-entrada {
+            background-color: var(--btn-entrada);
+            color: #FFFFFF;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .btn-entrada:hover {
+            background-color: var(--btn-entrada-hover);
+        }
+
+        .btn-salida {
+            background-color: var(--btn-salida);
+            color: #FFFFFF;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .btn-salida:hover {
+            background-color: var(--btn-salida-hover);
+        }
+
+        .btn-entrada:active, .btn-salida:active {
+            transform: scale(0.98);
+        }
+
+        .acciones-tabla {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .acciones-tabla h2 {
+            margin: 0;
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+
+        .botones-extra button {
+            padding: 8px 14px;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-left: 8px;
+        }
+
+        .btn-exportar {
+            background-color: var(--maroon);
+            color: #FFFFFF;
+        }
+
+        .btn-exportar:hover {
+            background-color: var(--secondary);
+        }
+
+        .btn-limpiar {
+            background-color: var(--sand);
+            color: var(--primary);
+        }
+
+        .btn-limpiar:hover {
+            background-color: #E5C886;
+        }
+
+        .tabla-wrapper {
+            overflow-x: auto;
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+
+        th, td {
+            padding: 12px 14px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.93rem;
+        }
+
+        th {
+            background-color: var(--maroon);
+            color: #FFFFFF;
+            font-weight: 600;
+        }
+
+        th:last-child, td:last-child {
+            text-align: center;
+            width: 60px;
+        }
+
+        tr:hover {
+            background-color: var(--bg-color);
+        }
+
+        .fila-par-salida td {
+            border-bottom: 2px solid var(--sand);
+        }
+
+        .hora-redondeada {
+            background-color: var(--cream-soft);
+            color: var(--secondary);
+            font-weight: bold;
+            padding: 4px 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            display: inline-block;
+        }
+
+        .total-horas {
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .badge {
+            padding: 5px 11px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .badge-entrada {
+            background-color: #E3F3E5;
+            color: var(--btn-entrada-hover);
+        }
+
+        .badge-salida {
+            background-color: #FDE4E4;
+            color: var(--btn-salida-hover);
+        }
+
+        .btn-eliminar-fila {
+            background: transparent;
+            border: none;
+            color: var(--secondary);
+            font-size: 1.05rem;
+            font-weight: bold;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 6px;
+            line-height: 1;
+            transition: background-color 0.15s, color 0.15s, transform 0.1s;
+        }
+
+        .btn-eliminar-fila:hover {
+            background-color: #FDE4E4;
+            color: var(--btn-salida-hover);
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 768px) {
+            .panel-registro {
+                grid-template-columns: 1fr;
+            }
+            h1 {
+                font-size: 1.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Registro de Servicio Social</h1>
+        <p class="subtitle">Control de Entradas y Salidas — Esc. Prim. "Prof. Francisco César Morales"</p>
+        <div class="reloj-vivo" id="relojVivo">Cargando fecha y hora...</div>
+    </header>
+
+    <div class="panel-registro">
+        <div class="form-group">
+            <label for="prestador">Nombre del Prestador de Servicio:</label>
+            <select id="prestador" required>
+                <option value="" disabled selected>-- Selecciona tu nombre --</option>
+                <option value="Mariana San Antonio Gómez">Mariana San Antonio Gómez</option>
+                <option value="Dana Michelle Domingo Hernández">Dana Michelle Domingo Hernández</option>
+                <option value="Jelsi Kimberly Velazquez Mateo">Jelsi Kimberly Velazquez Mateo</option>
+                <option value="Sherlyn Hernández Uraga">Sherlyn Hernández Uraga</option>
+                <option value="Leydi Yamileth Hernández Aragón">Leydi Yamileth Hernández Aragón</option>
+                <option value="Ana Elisa Ramírez Del Ángel">Ana Elisa Ramírez Del Ángel</option>
+                <option value="Jocelyn Esther Hernández Cisneros">Jocelyn Esther Hernández Cisneros</option>
+                <option value="Ricardo González Cruz">Ricardo González Cruz</option>
+                <option value="Cristian De Jesús Ontiveros Calva">Cristian De Jesús Ontiveros Calva</option>
+                <option value="Ángel Tadeo Ortega Escamilla">Ángel Tadeo Ortega Escamilla</option>
+                <option value="Fabricio Villegas Hernández">Fabricio Villegas Hernández</option>
+                <option value="Brandon Esdras Morales Hernández">Brandon Esdras Morales Hernández</option>
+                <option value="Alexander Hilario Bautista">Alexander Hilario Bautista</option>
+                <option value="Saul Castillo Ventura">Saul Castillo Ventura</option>
+                <option value="Yosmar Velazquez Chavero">Yosmar Velazquez Chavero</option>
+            </select>
+        </div>
+
+        <button type="button" class="btn-entrada" onclick="registrarMovimiento('entrada')">Entrada</button>
+        <button type="button" class="btn-salida" onclick="registrarMovimiento('salida')">Salida</button>
+    </div>
+
+    <div class="acciones-tabla">
+        <h2>Historial de Asistencia</h2>
+        <div class="botones-extra">
+            <button type="button" class="btn-exportar" onclick="exportarCSV()">Descargar Excel (CSV)</button>
+            <button type="button" class="btn-limpiar" onclick="limpiarHistorial()">Borrar Todo</button>
+        </div>
+    </div>
+
+    <div class="tabla-wrapper">
+        <table id="tablaAsistencia">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Movimiento</th>
+                    <th>Fecha</th>
+                    <th>Hora exacta</th>
+                    <th>Hora redondeada</th>
+                    <th>Total de horas</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody id="cuerpoTabla">
+                <!-- Registros cargados automáticamente -->
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    const selectPrestador = document.getElementById('prestador');
+    const cuerpoTabla = document.getElementById('cuerpoTabla');
+    const relojVivo = document.getElementById('relojVivo');
+
+    function limpiarNumeroNombre(texto) {
+        return texto.replace(/^\d+\.\s*/, '').trim();
+    }
+
+    // Cargar registros guardados y limpiar números si existían en registros previos
+    let registros = (JSON.parse(localStorage.getItem('registrosServicioSocial')) || []).map((reg, idx) => ({
+        ...reg,
+        id: reg.id || `${Date.now()}-${idx}-${Math.random().toString(36).slice(2, 6)}`,
+        nombre: limpiarNumeroNombre(reg.nombre)
+    }));
+    localStorage.setItem('registrosServicioSocial', JSON.stringify(registros));
+
+    function formatearFechaCorta(fechaObj) {
+        const dia = String(fechaObj.getDate()).padStart(2, '0');
+        const mes = String(fechaObj.getMonth() + 1).padStart(2, '0');
+        const anio = String(fechaObj.getFullYear()).slice(-2);
+        return `${dia}/${mes}/${anio}`;
+    }
+
+    function formatearHoraExacta(fechaObj) {
+        const horas = fechaObj.getHours();
+        const minutos = String(fechaObj.getMinutes()).padStart(2, '0');
+        const segundos = String(fechaObj.getSeconds()).padStart(2, '0');
+        return `${horas}:${minutos}:${segundos}`;
+    }
+
+    // Redondea a la hora en punto más cercana (ej. 9:44 -> 10:00, 12:40 -> 1:00)
+    function obtenerHoraRedondeada(fechaObj) {
+        let hora24 = fechaObj.getHours();
+        const minutos = fechaObj.getMinutes();
+
+        if (minutos >= 30) {
+            hora24 = (hora24 + 1) % 24;
+        }
+
+        const hora12 = hora24 % 12 === 0 ? 12 : hora24 % 12;
+        return {
+            texto: `${hora12}:00`,
+            hora24: hora24
+        };
+    }
+
+    function calcularTotalHoras(horaEntrada24, horaSalida24) {
+        let diff = horaSalida24 - horaEntrada24;
+        if (diff < 0) {
+            diff += 24;
+        }
+        return `${diff}h`;
+    }
+
+    // Actualizar reloj en tiempo real en la parte superior
+    function actualizarReloj() {
+        const ahora = new Date();
+        const fecha = ahora.toLocaleDateString('es-MX', { day: '2-digit', month: '2-digit', year: 'numeric' });
+        const hora = ahora.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        relojVivo.textContent = `📅 ${fecha}  |  🕒 ${hora}`;
+    }
+    setInterval(actualizarReloj, 1000);
+    actualizarReloj();
+
+    // Dibujar los registros en la tabla
+    function renderizarTabla() {
+        cuerpoTabla.innerHTML = '';
+        registros.forEach(reg => {
+            const fila = document.createElement('tr');
+            const esEntrada = reg.movimiento === 'entrada';
+            const claseBadge = esEntrada ? 'badge-entrada' : 'badge-salida';
+            if (!esEntrada) {
+                fila.classList.add('fila-par-salida');
+            }
+
+            fila.innerHTML = `
+                <td>${reg.nombre}</td>
+                <td><span class="badge ${claseBadge}">${reg.movimiento}</span></td>
+                <td>${reg.fecha}</td>
+                <td>${reg.horaExacta}</td>
+                <td><span class="hora-redondeada">${reg.horaRedondeada}</span></td>
+                <td><span class="total-horas">${reg.totalHoras || ''}</span></td>
+                <td>
+                    <button type="button" class="btn-eliminar-fila" title="Eliminar registro" aria-label="Eliminar registro" onclick="eliminarRegistro('${reg.id}')">✕</button>
+                </td>
+            `;
+            cuerpoTabla.appendChild(fila);
+        });
+    }
+
+    // Eliminar un registro específico por error
+    function eliminarRegistro(id) {
+        const indice = registros.findIndex(r => r.id === id);
+        if (indice === -1) return;
+
+        const objetivo = registros[indice];
+        const confirmacion = confirm(`¿Eliminar el registro de ${objetivo.movimiento} de ${objetivo.nombre} (${objetivo.horaExacta})?`);
+        if (!confirmacion) return;
+
+        if (objetivo.movimiento === 'salida' && objetivo.entradaId) {
+            const entradaVinculada = registros.find(r => r.id === objetivo.entradaId);
+            if (entradaVinculada) {
+                entradaVinculada.cerrada = false;
+                entradaVinculada.salidaId = null;
+            }
+        } else if (objetivo.movimiento === 'entrada' && objetivo.salidaId) {
+            registros = registros.filter(r => r.id !== objetivo.salidaId);
+        }
+
+        registros = registros.filter(r => r.id !== id);
+        localStorage.setItem('registrosServicioSocial', JSON.stringify(registros));
+        renderizarTabla();
+    }
+
+    // Registrar entrada o salida y acomodar la salida justo debajo de su entrada
+    function registrarMovimiento(tipo) {
+        const nombre = selectPrestador.value;
+        if (!nombre) {
+            alert('Por favor selecciona tu nombre de la lista.');
+            selectPrestador.focus();
+            return;
+        }
+
+        const ahora = new Date();
+        const fechaCorta = formatearFechaCorta(ahora);
+        const horaExacta = formatearHoraExacta(ahora);
+        const redondeo = obtenerHoraRedondeada(ahora);
+
+        if (tipo === 'entrada') {
+            const nuevaEntrada = {
+                id: Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+                nombre: nombre,
+                movimiento: 'entrada',
+                fecha: fechaCorta,
+                horaExacta: horaExacta,
+                horaRedondeada: redondeo.texto,
+                horaRedondeada24: redondeo.hora24,
+                totalHoras: '',
+                cerrada: false,
+                salidaId: null
+            };
+
+            registros.unshift(nuevaEntrada);
+        } else {
+            const indiceEntrada = registros.findIndex(
+                r => r.nombre === nombre && r.movimiento === 'entrada' && !r.cerrada
+            );
+
+            if (indiceEntrada === -1) {
+                alert(`No se encontró una entrada abierta para ${nombre}. Registra primero su entrada.`);
+                return;
+            }
+
+            const entradaCorrespondiente = registros[indiceEntrada];
+            const totalHoras = calcularTotalHoras(entradaCorrespondiente.horaRedondeada24, redondeo.hora24);
+            const salidaId = Date.now() + '-' + Math.random().toString(36).slice(2, 7);
+
+            entradaCorrespondiente.cerrada = true;
+            entradaCorrespondiente.salidaId = salidaId;
+
+            const nuevaSalida = {
+                id: salidaId,
+                entradaId: entradaCorrespondiente.id,
+                nombre: nombre,
+                movimiento: 'salida',
+                fecha: fechaCorta,
+                horaExacta: horaExacta,
+                horaRedondeada: redondeo.texto,
+                horaRedondeada24: redondeo.hora24,
+                totalHoras: totalHoras,
+                cerrada: true
+            };
+
+            registros.splice(indiceEntrada + 1, 0, nuevaSalida);
+        }
+
+        localStorage.setItem('registrosServicioSocial', JSON.stringify(registros));
+        renderizarTabla();
+        selectPrestador.selectedIndex = 0;
+    }
+
+    // Descargar tabla en formato CSV para abrir en Excel
+    function exportarCSV() {
+        if (registros.length === 0) {
+            alert('No hay registros para descargar todavía.');
+            return;
+        }
+
+        let csv = 'Nombre,Movimiento,Fecha,Hora exacta,Hora redondeada,Total de horas\n';
+        registros.forEach(r => {
+            csv += `"${r.nombre}","${r.movimiento}","${r.fecha}","${r.horaExacta}","${r.horaRedondeada}","${r.totalHoras || ''}"\n`;
+        });
+
+        const blob = new Blob(["\uFEFF" + csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const enlace = document.createElement('a');
+        enlace.href = url;
+        enlace.download = 'Registro_Servicio_Social.csv';
+        enlace.click();
+    }
+
+    // Borrar todo el historial pidiendo contraseña 2026
+    function limpiarHistorial() {
+        if (registros.length === 0) {
+            alert('No hay registros para borrar.');
+            return;
+        }
+
+        const clave = prompt('Ingresa la contraseña para borrar todo el historial:');
+        if (clave === null) return;
+
+        if (clave.trim() !== '2026') {
+            alert('Contraseña incorrecta. No se borró ningún registro.');
+            return;
+        }
+
+        if (confirm('¿Seguro que deseas borrar todo el historial de entradas y salidas?')) {
+            registros = [];
+            localStorage.removeItem('registrosServicioSocial');
+            renderizarTabla();
+        }
+    }
+
+    // Mostrar datos guardados al abrir la página
+    renderizarTabla();
+</script>
+
+</body>
+</html>
